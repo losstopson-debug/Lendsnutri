@@ -6,6 +6,7 @@ import ImageUpload from './components/ImageUpload';
 import { analyzeFoodImage, analyzeFoodText, askFoodQuestion, generateRecipe, FoodAnalysis, RecipeAnalysis } from './services/gemini';
 import { supabase, loginWithGoogle, loginWithGithub, logout, saveAnalysisToHistory, getUserHistory } from './lib/supabase';
 import { User } from '@supabase/supabase-js';
+import { Analytics } from '@vercel/analytics/react';
 
 const EXAMPLES = [
   { name: 'Salada Fresh', url: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80' },
@@ -717,6 +718,7 @@ export default function App() {
           <span className="text-[10px] font-bold uppercase">Histórico</span>
         </button>
       </nav>
+      <Analytics />
     </div>
   );
 }
